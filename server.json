@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "in.arakhne/mcp",
   "title": "Arakhne",
-  "description": "Custom printed tees and hoodies in India: names in any script, your own art, or 1-of-1 designs.",
-  "version": "1.0.0",
+  "description": "Custom printed tees and hoodies in India: names in any script, your own art, or original designs.",
+  "version": "1.0.1",
   "websiteUrl": "https://www.arakhne.in/agents",
   "icons": [
     { "src": "https://www.arakhne.in/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
