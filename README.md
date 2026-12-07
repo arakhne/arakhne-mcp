@@ -48,7 +48,7 @@ Quote the URL in a shell: zsh reads an unquoted `?` as a pattern and fails with 
 
 | Tool | What it does |
 |---|---|
-| `search_designs` | Searches the live designs in plain words. Each design is a 1 of 1 and retires once sold. |
+| `search_designs` | Searches the live designs in plain words. Any design can be ordered again and in quantity, up to 50 items an order with sizes mixed. |
 | `get_design` | One design: products, colours, sizes, mockups and price |
 | `render_mockup` | A picture of a design on a chosen product, colour and side |
 | `show_designs` | Shows the buyer the designs the assistant picked, as a swipeable carousel (text where the app can't show views) |
@@ -60,7 +60,7 @@ Quote the URL in a shell: zsh reads an unquoted `?` as a pattern and fails with 
 
 | Tool | What it does |
 |---|---|
-| `create_custom_design` | Makes a 1 of 1 for the buyer: words in any script or a mix, plus pictures, on any print areas (front, back, sleeves, pockets) |
+| `create_custom_design` | Makes a design for the buyer, ordered one or many: words in any script or a mix, plus pictures, on any print areas (front, back, sleeves, pockets) |
 | `compose_artwork` | Draws art the assistant writes as SVG (names, lettering, badges, monograms, patterns) at print size in real fonts, and shows it back on the garment colour |
 | `get_fonts` | The fonts `compose_artwork` can use and the scripts each covers |
 | `add_picture` | Brings in a picture the buyer attached, or a link to one |
