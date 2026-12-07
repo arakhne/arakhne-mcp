@@ -1,0 +1,132 @@
+<p align="center"><img src="https://www.arakhne.in/icon-512.png" alt="Arakhne" width="96"></p>
+
+# Arakhne MCP server
+
+Design and order custom printed clothing, mugs and gifts in India from inside an AI assistant. The assistant can put the buyer's name in Hindi, Tamil, Bengali or any script on a tee, print their own photo on a mug, or find a ready-made original design. It shows mockups, gets the exact delivered price, and places the order.
+
+- **Remote and hosted:** `https://mcp.arakhne.in/mcp`, Streamable HTTP.
+- **No install, no sign-in, no API key.**
+- **No MCP?** The same shop is a plain [HTTPS agent API](#without-mcp-the-agent-api).
+- **Ships within India.** Prices are in rupees and include tax. Buyers abroad can leave an email and hear once when their country opens.
+
+This repository documents the hosted server and holds runnable examples. The server itself runs at mcp.arakhne.in; registry name `in.arakhne/mcp`.
+
+## Connect
+
+| Client | How |
+|---|---|
+| **Claude** (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://mcp.arakhne.in/mcp?tools=core` |
+| **Claude Desktop** | Download the extension [arakhne.mcpb](https://www.arakhne.in/arakhne.mcpb) and open it |
+| **Claude Code** | `claude mcp add --transport http arakhne 'https://mcp.arakhne.in/mcp/claude-code?tools=core'` |
+| **ChatGPT** | [chatgpt.com/plugins](https://chatgpt.com/plugins) → + → Add custom MCP server → `https://mcp.arakhne.in/mcp`, then mention it with @ in a chat |
+| **Cursor** | [Add to Cursor](https://cursor.com/install-mcp?name=arakhne&config=eyJ1cmwiOiJodHRwczovL21jcC5hcmFraG5lLmluL21jcC9jdXJzb3IifQ%3D%3D) |
+| **VS Code** (Copilot) | [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522arakhne%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.arakhne.in%252Fmcp%252Fvscode%2522%257D) |
+| **Any other MCP client** | the config below |
+
+```json
+{
+  "mcpServers": {
+    "arakhne": { "url": "https://mcp.arakhne.in/mcp" }
+  }
+}
+```
+
+Quote the URL in a shell: zsh reads an unquoted `?` as a pattern and fails with `no matches found`.
+
+`?tools=core` leaves out the two tools that make new pictures with paid AI models (`generate_picture`, `remove_background`). Everything else is the same.
+
+## Try asking
+
+- "Make me a black tee with my name Ananya in Hindi and English on the front, using arakhne"
+- "Put 'Chennai Super Family 2027' in Tamil on the back of a white oversized tee for our trip, on arakhne"
+- "Design a hoodie with a small monogram RK on the left chest and a mountain line drawing on the back, on arakhne"
+- "Find me a moon design on a tee under ₹1,500 and check delivery to 560001"
+
+## Tools
+
+**Finding and showing designs**
+
+| Tool | What it does |
+|---|---|
+| `search_designs` | Searches the live designs in plain words. Each design is a 1 of 1 and retires once sold. |
+| `get_design` | One design: products, colours, sizes, mockups and price |
+| `render_mockup` | A picture of a design on a chosen product, colour and side |
+| `show_designs` | Shows the buyer the designs the assistant picked, as a swipeable carousel (text where the app can't show views) |
+| `show_design` | One design as a card with colours, sizes and a Buy button |
+| `list_products` | Everything that can be printed: tees, hoodies, caps, totes, mugs, small gifts, wall art, with sizes, colours, prices and print areas |
+| `get_product` | One product's size guide, fabric, fit, print method and print areas |
+
+**Custom designs**
+
+| Tool | What it does |
+|---|---|
+| `create_custom_design` | Makes a 1 of 1 for the buyer: words in any script or a mix, plus pictures, on any print areas (front, back, sleeves, pockets) |
+| `compose_artwork` | Draws art the assistant writes as SVG (names, lettering, badges, monograms, patterns) at print size in real fonts, and shows it back on the garment colour |
+| `get_fonts` | The fonts `compose_artwork` can use and the scripts each covers |
+| `add_picture` | Brings in a picture the buyer attached, or a link to one |
+| `request_upload` | A link on arakhne.in where the buyer uploads a picture themselves, with no image hosting needed |
+| `get_picture` | Shows a picture by id, e.g. once the buyer has uploaded it |
+| `generate_picture` | Draws a picture from a description, upscaled for print (full server only; paid, monthly budget) |
+| `remove_background` | Cuts the background out of a photo (full server only; paid, monthly budget) |
+
+**Buying**
+
+| Tool | What it does |
+|---|---|
+| `check_delivery` | Whether a pincode is served, and if cash on delivery is offered |
+| `quote_cart` | The exact total with discounts and fees, the same number the site charges |
+| `send_phone_code` | Texts a one-time code to the buyer's phone, only when the quote says one is needed |
+| `place_order` | Places the order: paid online through a link on arakhne.in, or cash on delivery |
+| `get_order_status` | Where an order is |
+| `request_cancellation` | Asks to cancel an order |
+| `register_interest` | For a buyer outside India: one email when shipping opens to their country |
+| `stop_marketing` | Stops marketing messages to a phone number |
+
+## How an order works
+
+1. The assistant agrees the design, product, colour, size and payment with the buyer and shows the total from `quote_cart`.
+2. It collects the shipping address and a 10-digit Indian mobile number.
+3. Once the buyer says yes, `place_order` places it. Anything due online comes back as a payment link on arakhne.in for the buyer to open. Nothing is printed until it is paid.
+4. Only when the quote says `code_required`: `send_phone_code` texts a code first, and the buyer reads it back.
+
+Assistants never see card, UPI or bank details. Pictures stay on arakhne.in: assistants get small watermarked previews, and the full picture is only ever printed.
+
+## Try it with curl
+
+The server is stateless and answers in JSON, so plain curl works:
+
+```sh
+curl -s https://mcp.arakhne.in/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check_delivery","arguments":{"pincode":"600017"}}}'
+```
+
+[examples/mcp.sh](examples/mcp.sh) runs initialize, tools/list and two tool calls.
+
+## Without MCP: the agent API
+
+Any agent that can send HTTPS requests can use the same shop: [https://api.arakhne.in/agent/v1](https://api.arakhne.in/agent/v1), described in [OpenAPI](https://api.arakhne.in/agent/v1/openapi.json). It is JSON, needs no key, and allows 60 requests a minute per address.
+
+```sh
+curl -s 'https://api.arakhne.in/agent/v1/designs?q=moon&limit=3'
+curl -s https://api.arakhne.in/agent/v1/delivery/560001
+```
+
+- [examples/agent-api.sh](examples/agent-api.sh): search, one design, delivery and a quote (curl and jq).
+- [examples/agent_api.py](examples/agent_api.py): the same in Python, standard library only.
+
+Neither example places an order.
+
+## Links
+
+- [How agents work with arakhne](https://www.arakhne.in/agents)
+- [llms.txt](https://www.arakhne.in/llms.txt)
+- [MCP server card](https://mcp.arakhne.in/mcp/server-card)
+- [server.json](server.json), for the MCP Registry
+- [Glama listing](https://glama.ai/mcp/connectors/in.arakhne/mcp)
+- [Privacy](https://www.arakhne.in/privacy), [Terms](https://www.arakhne.in/terms), [Shipping](https://www.arakhne.in/shipping), [Returns](https://www.arakhne.in/returns)
+- Help: [helpdesk@arakhne.in](mailto:helpdesk@arakhne.in)
+
+## License
+
+The documentation and examples in this repository are MIT licensed (see [LICENSE](LICENSE)). The hosted service is covered by its [terms](https://www.arakhne.in/terms).
