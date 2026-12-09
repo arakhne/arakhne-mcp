@@ -73,10 +73,9 @@ Quote the URL in a shell: zsh reads an unquoted `?` as a pattern and fails with 
 
 | Tool | What it does |
 |---|---|
-| `check_delivery` | Whether a pincode is served, and if cash on delivery is offered |
+| `check_delivery` | Whether a pincode is served, and when an order placed today should arrive |
 | `quote_cart` | The exact total with discounts and fees, the same number the site charges |
-| `send_phone_code` | Texts a one-time code to the buyer's phone, only when the quote says one is needed |
-| `place_order` | Places the order: paid online through a link on arakhne.in, or cash on delivery |
+| `place_order` | Places the order, paid online (UPI or card) through a link on arakhne.in |
 | `get_order_status` | Where an order is |
 | `request_cancellation` | Asks to cancel an order |
 | `register_interest` | For a buyer outside India: one email when shipping opens to their country |
@@ -84,10 +83,9 @@ Quote the URL in a shell: zsh reads an unquoted `?` as a pattern and fails with 
 
 ## How an order works
 
-1. The assistant agrees the design, product, colour, size and payment with the buyer and shows the total from `quote_cart`.
+1. The assistant agrees the design, product, colour and size with the buyer and shows the total from `quote_cart`.
 2. It collects the shipping address and a 10-digit Indian mobile number.
-3. Once the buyer says yes, `place_order` places it. Anything due online comes back as a payment link on arakhne.in for the buyer to open. Nothing is printed until it is paid.
-4. Only when the quote says `code_required`: `send_phone_code` texts a code first, and the buyer reads it back.
+3. Once the buyer says yes, `place_order` places it and comes back with a payment link on arakhne.in, where the buyer pays by UPI or card. Nothing is printed until it is paid.
 
 Assistants never see card, UPI or bank details. Pictures stay on arakhne.in: assistants get small watermarked previews, and the full picture is only ever printed.
 
