@@ -1,5 +1,7 @@
 <p align="center"><img src="https://www.arakhne.in/icon-512.png" alt="Arakhne" width="96"></p>
 
+[![MCP Badge](https://lobehub.com/badge/mcp/arakhne-arakhne-mcp)](https://lobehub.com/mcp/arakhne-arakhne-mcp)
+
 # Arakhne: print-on-demand MCP server and API for India
 
 An AI assistant (ChatGPT, Claude, Cursor or your own agent) can design and order a custom tee, hoodie, cap, mug or gift for a buyer in India: their name in Hindi, Tamil, Bengali or any script, their own photo, or a ready-made design. It shows mockups, checks the pincode, quotes the delivered price and places the order. One piece, no minimum order, no account and no API key. Custom tees start under ₹500 and mugs at ₹319, tax included (live prices: `GET https://api.arakhne.in/agent/v1/products`).
