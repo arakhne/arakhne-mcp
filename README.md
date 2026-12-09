@@ -24,11 +24,25 @@ This repository documents the hosted server and holds runnable examples. The ser
 | **Cursor** | [Add to Cursor](https://cursor.com/install-mcp?name=arakhne&config=eyJ1cmwiOiJodHRwczovL21jcC5hcmFraG5lLmluL21jcC9jdXJzb3IifQ%3D%3D) |
 | **VS Code** (Copilot) | [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522arakhne%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.arakhne.in%252Fmcp%252Fvscode%2522%257D) |
 | **Any other MCP client** | the config below |
+| **Clients that run only local servers** | `npx -y mcp-remote https://mcp.arakhne.in/mcp` (config below) |
 
 ```json
 {
   "mcpServers": {
     "arakhne": { "url": "https://mcp.arakhne.in/mcp" }
+  }
+}
+```
+
+A client that starts only local (stdio) servers reaches the same hosted server through [mcp-remote](https://www.npmjs.com/package/mcp-remote), with nothing else to install:
+
+```json
+{
+  "mcpServers": {
+    "arakhne": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.arakhne.in/mcp"]
+    }
   }
 }
 ```
