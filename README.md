@@ -6,6 +6,7 @@
 
 An AI assistant (ChatGPT, Claude, Cursor or your own agent) can design and order a custom tee, hoodie, cap, mug or gift for a buyer in India: their name in Hindi, Tamil, Bengali or any script, their own photo, or a ready-made design. It shows mockups, checks the pincode, quotes the delivered price and places the order. One piece, no minimum order, no account and no API key. Custom tees start under ₹500 and mugs at ₹319, tax included (live prices: `GET https://api.arakhne.in/agent/v1/products`).
 
+- **No connector needed in a chat app.** Any assistant (ChatGPT, Claude, Gemini) can make the design without installing anything: it writes the buyer a link with their words, such as [www.arakhne.in/make?text=Kabir&product=white_mug](https://www.arakhne.in/make?text=Kabir&product=white_mug), and the buyer opens it, checks the design and pays by UPI or card.
 - **Remote and hosted:** `https://mcp.arakhne.in/mcp`, Streamable HTTP.
 - **No install, no sign-in, no API key.**
 - **No MCP?** The same shop is a plain [HTTPS agent API](#without-mcp-the-agent-api).
