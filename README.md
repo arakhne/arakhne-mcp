@@ -132,6 +132,17 @@ curl -s https://api.arakhne.in/agent/v1/delivery/560001
 
 Neither example places an order.
 
+## Shop & Guides on Arakhne
+
+- [Arakhne — Custom Printed Tees, Hoodies & Gifts in India](https://www.arakhne.in)
+- [Custom T-Shirt Printing Online in India (No Minimum Order)](https://www.arakhne.in/custom-t-shirts)
+- [Indian Script T-Shirts — Hindi, Tamil, Marathi, Bengali & 11 Scripts](https://www.arakhne.in/indian-language-t-shirts)
+- [Custom Printed Hoodies — Name on Back or Sleeve](https://www.arakhne.in/custom-hoodies)
+- [Personalized Photo & Name Mugs](https://www.arakhne.in/custom-mugs)
+- [Holi, Onam, Ganpati & Festival Custom Tees](https://www.arakhne.in/holi-t-shirts)
+- [Indian T-Shirt Size Chart & GSM Buyer Guides](https://www.arakhne.in/guides/t-shirt-size-chart-india)
+- [Print-on-Demand & Custom Merch Comparison (India)](https://www.arakhne.in/compare/best-print-on-demand-and-custom-merch-india)
+
 ## Links
 
 - [How agents work with arakhne](https://www.arakhne.in/agents)
