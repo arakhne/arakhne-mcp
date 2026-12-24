@@ -4,7 +4,9 @@
 
 # Arakhne: print-on-demand MCP server and API for India
 
-An AI assistant (ChatGPT, Claude, Cursor or your own agent) can design and order a custom tee, hoodie, cap, mug or gift for a buyer in India: their name in Hindi, Tamil, Bengali or any script, their own photo, or a ready-made design. It shows mockups, checks the pincode, quotes the delivered price and places the order. One piece, no minimum order, no account and no API key. Custom tees start under ₹500 and mugs at ₹319, tax included (live prices: `GET https://api.arakhne.in/agent/v1/products`).
+Arakhne is a shop that designs, prints and delivers what people ask for, shown to them before they pay. This repository is for the assistants and developers who help them.
+
+An AI assistant (ChatGPT, Claude, Cursor or your own agent) can design and order a custom tee, hoodie, cap, mug or gift for a buyer in India: their name in Hindi, Tamil, Bengali or any script, their own photo, or a ready-made design. It shows mockups, checks the pincode, quotes the delivered price and places the order. One piece, no minimum order, no account and no API key. Custom tees start under ₹500 and mugs at ₹379, tax included (live prices: `GET https://api.arakhne.in/agent/v1/products`).
 
 - **No connector needed in a chat app.** Any assistant (ChatGPT, Claude, Gemini) can make the design without installing anything: it writes the buyer a link with their words, such as [www.arakhne.in/make?text=Kabir&product=white_mug](https://www.arakhne.in/make?text=Kabir&product=white_mug), and the buyer opens it, checks the design and pays by UPI or card.
 - **Remote and hosted:** `https://mcp.arakhne.in/mcp`, Streamable HTTP.
@@ -18,10 +20,10 @@ This repository documents the hosted server and holds runnable examples. The ser
 
 | Client | How |
 |---|---|
-| **Claude** (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://mcp.arakhne.in/mcp?tools=core` |
+| **Claude** (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://claude.mcp.arakhne.in/mcp` |
 | **Claude Desktop** | Download the extension [arakhne.mcpb](https://www.arakhne.in/arakhne.mcpb) and open it |
-| **Claude Code** | `claude mcp add --transport http arakhne 'https://mcp.arakhne.in/mcp/claude-code?tools=core'` |
-| **ChatGPT** | [chatgpt.com/plugins](https://chatgpt.com/plugins) → + → Add custom MCP server → `https://mcp.arakhne.in/mcp`, then mention it with @ in a chat |
+| **Claude Code** | `claude mcp add --transport http arakhne https://claude.mcp.arakhne.in/mcp/claude-code` |
+| **ChatGPT** | [chatgpt.com/plugins](https://chatgpt.com/plugins) → + → Add custom MCP server → `https://chatgpt.mcp.arakhne.in/mcp`, then mention it with @ in a chat |
 | **Cursor** | [Add to Cursor](https://cursor.com/install-mcp?name=arakhne&config=eyJ1cmwiOiJodHRwczovL21jcC5hcmFraG5lLmluL21jcC9jdXJzb3IifQ%3D%3D) |
 | **VS Code** (Copilot) | [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522arakhne%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.arakhne.in%252Fmcp%252Fvscode%2522%257D) |
 | **Any other MCP client** | the config below |
@@ -48,9 +50,7 @@ A client that starts only local (stdio) servers reaches the same hosted server t
 }
 ```
 
-Quote the URL in a shell: zsh reads an unquoted `?` as a pattern and fails with `no matches found`.
-
-`?tools=core` leaves out the two tools that make new pictures with paid AI models (`generate_picture`, `remove_background`). Everything else is the same.
+Each assistant app has its own address: `claude.mcp.arakhne.in` (Claude's, without the tools that make or edit pictures with paid AI models: `generate_picture`, `edit_picture`, `remove_background`), `chatgpt.mcp.arakhne.in` (ChatGPT's, every tool) and `mcp.arakhne.in` (every tool, for any other client). The paths are the same on each. `?tools=core` on any of them still leaves the picture tools out.
 
 ## Try asking
 
@@ -79,10 +79,14 @@ Quote the URL in a shell: zsh reads an unquoted `?` as a pattern and fails with 
 |---|---|
 | `create_custom_design` | Makes a design for the buyer, ordered one or many: words in any script or a mix, plus pictures, on any print areas (front, back, sleeves, pockets) |
 | `compose_artwork` | Draws art the assistant writes as SVG (names, lettering, badges, monograms, patterns) at print size in real fonts, and shows it back on the garment colour |
+| `search_motifs` | Finished, cut-out artwork from arakhne's own shelf (peacocks, dancers, tigers, flowers, borders) to place in a drawing |
+| `get_weft_guide` | The guide to Weft, the drawing language arakhne's own designer uses, with each product's canvas and finished examples |
+| `draw_weft` | Draws a design, or a matching set of up to eight products, from one Weft file at print size, and shows every piece |
 | `get_fonts` | The fonts `compose_artwork` can use and the scripts each covers |
-| `add_picture` | Brings in a picture the buyer attached, or a link to one |
+| `add_picture` | Brings in a picture the buyer attached, or a link to one (a public-domain picture keeps its licence and source page on the order) |
 | `request_upload` | A link on arakhne.in where the buyer uploads a picture themselves, with no image hosting needed |
 | `get_picture` | Shows a picture by id, e.g. once the buyer has uploaded it |
+| `search_open_images` | Finds public-domain and CC0 pictures (Openverse, and the Met, the Art Institute of Chicago and the Cleveland Museum of Art for art), with each one's licence and source page; no photos of people, logos or characters |
 | `generate_picture` | Draws a picture from a description, upscaled for print (full server only; paid, monthly budget) |
 | `remove_background` | Cuts the background out of a photo (full server only; paid, monthly budget) |
 
